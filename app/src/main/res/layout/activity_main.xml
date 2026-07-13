@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Schermata di Selezione Iniziale -->
+    <LinearLayout
+        android:id="@+id/selectionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible"
+        android:background="#000000">
+
+        <Button
+            android:id="@+id/btnDrawingMode"
+            android:layout_width="250dp"
+            android:layout_height="80dp"
+            android:text="FUNZIONE DISEGNO"
+            android:textSize="20sp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnRemoteMode"
+            android:layout_width="250dp"
+            android:layout_height="80dp"
+            android:text="TELECOMANDO"
+            android:textSize="20sp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnToggleMode"
+            android:layout_width="250dp"
+            android:layout_height="80dp"
+            android:text="DJ LED RGB"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <!-- Schermata Disegno -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/drawingContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <com.example.android4.DrawingView
+            android:id="@+id/drawingView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@+id/controlsLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/controlsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:background="#EEEEEE"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CANCELLA" />
+
+            <Button
+                android:id="@+id/btnColor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="COLORE" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="SALVA" />
+
+            <Button
+                android:id="@+id/btnLoad"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CARICA" />
+
+            <Button
+                android:id="@+id/btnExitDrawing"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="#FF0000"
+                android:textColor="#FFFFFF"
+                android:text="INDIETRO" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Schermata Telecomando -->
+    <LinearLayout
+        android:id="@+id/remoteLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#000000"
+        android:padding="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TELECOMANDO"
+            android:textSize="22sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="4dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="1" />
+                    <Button android:id="@+id/btnR2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="2" />
+                    <Button android:id="@+id/btnR3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="3" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="4" />
+                    <Button android:id="@+id/btnR5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="5" />
+                    <Button android:id="@+id/btnR6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="6" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR7" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="7" />
+                    <Button android:id="@+id/btnR8" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="8" />
+                    <Button android:id="@+id/btnR9" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="9" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR10" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="10" />
+                    <Button android:id="@+id/btnR11" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="11" />
+                    <Button android:id="@+id/btnR12" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="12" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR13" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="13" />
+                    <Button android:id="@+id/btnR14" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="14" />
+                    <Button android:id="@+id/btnR15" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="15" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR16" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="16" />
+                    <Button android:id="@+id/btnR17" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="17" />
+                    <Button android:id="@+id/btnR18" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="18" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR19" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="19" />
+                    <Button android:id="@+id/btnR20" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="20" />
+                    <Button android:id="@+id/btnR21" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="21" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR22" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="22" />
+                    <Button android:id="@+id/btnR23" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="23" />
+                    <Button android:id="@+id/btnR24" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="24" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR25" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="25" />
+                    <Button android:id="@+id/btnR26" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="26" />
+                    <Button android:id="@+id/btnR27" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="27" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR28" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="28" />
+                    <Button android:id="@+id/btnR29" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="29" />
+                    <Button android:id="@+id/btnR30" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="30" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR31" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="31" />
+                    <Button android:id="@+id/btnR32" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="32" />
+                    <Button android:id="@+id/btnR33" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="33" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnR34" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="34" />
+                    <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnEditRemote"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="MODIFICA" />
+
+            <Button
+                android:id="@+id/btnExitRemote"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="INDIETRO"
+                android:backgroundTint="#FF0000"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Nuova Pagina Toggle -->
+    <LinearLayout
+        android:id="@+id/toggleLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#000000"
+        android:padding="16dp">
+
+        <com.example.android4.MusicVisualizerView
+            android:id="@+id/visualizerView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="32dp" />
+
+        <ToggleButton
+            android:id="@+id/mainToggleButton"
+            android:layout_width="200dp"
+            android:layout_height="100dp"
+            android:textOn="ACCESO"
+            android:textOff="SPENTO"
+            android:textSize="24sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sensibilità Microfono"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:textSize="18sp" />
+
+        <SeekBar
+            android:id="@+id/sensitivitySeekBar"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:max="3000"
+            android:progress="1500"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scegli Colore Effetto"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="16dp"
+            android:textSize="16sp" />
+
+        <GridView
+            android:id="@+id/musicColorGrid"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:numColumns="6"
+            android:verticalSpacing="2dp"
+            android:horizontalSpacing="2dp"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btnExitToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="64dp"
+            android:text="INDIETRO"
+            android:backgroundTint="#FF0000"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

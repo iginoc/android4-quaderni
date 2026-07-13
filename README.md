@@ -26,6 +26,11 @@ Questa è la funzione avanzata che trasforma il tablet in una centralina ritmica
 *   **Modalità Colore Singolo**: Scegli un colore fisso dalla griglia e i LED lampeggeranno (ON/OFF) a ritmo di musica mantenendo quella tinta.
 *   **Accensione/Spegnimento Automatico**: All'attivazione del toggle "ACCESO", viene inviato il comando IR ON; allo spegnimento, viene inviato il comando OFF.
 
+### 4. Telecomando Roomba
+*   **Controllo iRobot**: Pannello dedicato per aspirapolvere iRobot Roomba serie 500.
+*   **Comandi Inclusi**: Clean, Dock, Spot, Power e controlli direzionali (Avanti, Sinistra, Destra).
+*   **Protocollo Nativo**: Implementa la codifica IR specifica di iRobot (8-bit, 38kHz).
+
 ## Requisiti Tecnici
 *   **Dispositivo**: Samsung Galaxy Tab 10.1 GT-N8000.
 *   **Hardware Necessario**: Emettitore Infrarossi funzionante.

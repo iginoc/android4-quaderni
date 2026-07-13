@@ -38,6 +38,14 @@
             android:layout_width="250dp"
             android:layout_height="80dp"
             android:text="DJ LED RGB"
+            android:textSize="20sp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnRoombaMode"
+            android:layout_width="250dp"
+            android:layout_height="80dp"
+            android:text="ROOMBA"
             android:textSize="20sp" />
     </LinearLayout>
 
@@ -285,6 +293,67 @@
 
         <Button
             android:id="@+id/btnExitToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="64dp"
+            android:text="INDIETRO"
+            android:backgroundTint="#FF0000"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Pagina Roomba -->
+    <LinearLayout
+        android:id="@+id/roombaLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#000000"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TELECOMANDO ROOMBA"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="32dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnRoombaPower" android:layout_width="100dp" android:layout_height="80dp" android:text="POWER" android:backgroundTint="#FF0000" android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnRoombaClean" android:layout_width="100dp" android:layout_height="80dp" android:text="CLEAN" android:layout_marginStart="16dp" android:backgroundTint="#4CAF50" android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnRoombaSpot" android:layout_width="100dp" android:layout_height="80dp" android:text="SPOT" />
+            <Button android:id="@+id/btnRoombaDock" android:layout_width="100dp" android:layout_height="80dp" android:text="DOCK" android:layout_marginStart="16dp" />
+        </LinearLayout>
+
+        <GridLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:columnCount="3">
+            <View android:layout_width="80dp" android:layout_height="80dp" />
+            <Button android:id="@+id/btnRoombaUp" android:layout_width="80dp" android:layout_height="80dp" android:text="↑" />
+            <View android:layout_width="80dp" android:layout_height="80dp" />
+
+            <Button android:id="@+id/btnRoombaLeft" android:layout_width="80dp" android:layout_height="80dp" android:text="←" />
+            <View android:layout_width="80dp" android:layout_height="80dp" />
+            <Button android:id="@+id/btnRoombaRight" android:layout_width="80dp" android:layout_height="80dp" android:text="→" />
+        </GridLayout>
+
+        <Button
+            android:id="@+id/btnExitRoomba"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="64dp"

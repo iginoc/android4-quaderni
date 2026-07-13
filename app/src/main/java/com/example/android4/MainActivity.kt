@@ -103,10 +103,12 @@ class MainActivity : AppCompatActivity() {
         val drawingContainer = findViewById<View>(R.id.drawingContainer)
         val remoteLayout = findViewById<View>(R.id.remoteLayout)
         val toggleLayout = findViewById<View>(R.id.toggleLayout)
+        val roombaLayout = findViewById<View>(R.id.roombaLayout)
 
         val btnDrawingMode = findViewById<Button>(R.id.btnDrawingMode)
         val btnRemoteMode = findViewById<Button>(R.id.btnRemoteMode)
         val btnToggleMode = findViewById<Button>(R.id.btnToggleMode)
+        val btnRoombaMode = findViewById<Button>(R.id.btnRoombaMode)
 
         val drawingView = findViewById<DrawingView>(R.id.drawingView)
         val btnClear = findViewById<Button>(R.id.btnClear)
@@ -117,6 +119,15 @@ class MainActivity : AppCompatActivity() {
         val btnExitRemote = findViewById<Button>(R.id.btnExitRemote)
         val btnEditRemote = findViewById<Button>(R.id.btnEditRemote)
         val btnExitToggle = findViewById<Button>(R.id.btnExitToggle)
+        val btnExitRoomba = findViewById<Button>(R.id.btnExitRoomba)
+        
+        val btnRoombaPower = findViewById<Button>(R.id.btnRoombaPower)
+        val btnRoombaClean = findViewById<Button>(R.id.btnRoombaClean)
+        val btnRoombaSpot = findViewById<Button>(R.id.btnRoombaSpot)
+        val btnRoombaDock = findViewById<Button>(R.id.btnRoombaDock)
+        val btnRoombaUp = findViewById<Button>(R.id.btnRoombaUp)
+        val btnRoombaLeft = findViewById<Button>(R.id.btnRoombaLeft)
+        val btnRoombaRight = findViewById<Button>(R.id.btnRoombaRight)
         val mainToggleButton = findViewById<ToggleButton>(R.id.mainToggleButton)
         val sensitivitySeekBar = findViewById<android.widget.SeekBar>(R.id.sensitivitySeekBar)
         val musicColorGrid = findViewById<GridView>(R.id.musicColorGrid)
@@ -247,6 +258,11 @@ class MainActivity : AppCompatActivity() {
             toggleLayout.visibility = View.VISIBLE
         }
 
+        btnRoombaMode.setOnClickListener {
+            selectionLayout.visibility = View.GONE
+            roombaLayout.visibility = View.VISIBLE
+        }
+
         btnExitDrawing.setOnClickListener {
             drawingContainer.visibility = View.GONE
             selectionLayout.visibility = View.VISIBLE
@@ -267,6 +283,19 @@ class MainActivity : AppCompatActivity() {
             toggleLayout.visibility = View.GONE
             selectionLayout.visibility = View.VISIBLE
         }
+
+        btnExitRoomba.setOnClickListener {
+            roombaLayout.visibility = View.GONE
+            selectionLayout.visibility = View.VISIBLE
+        }
+
+        btnRoombaPower.setOnClickListener { transmitRaw(roombaCodeToPattern(138), "Roomba POWER") }
+        btnRoombaClean.setOnClickListener { transmitRaw(roombaCodeToPattern(136), "Roomba CLEAN") }
+        btnRoombaSpot.setOnClickListener { transmitRaw(roombaCodeToPattern(132), "Roomba SPOT") }
+        btnRoombaDock.setOnClickListener { transmitRaw(roombaCodeToPattern(143), "Roomba DOCK") }
+        btnRoombaUp.setOnClickListener { transmitRaw(roombaCodeToPattern(130), "Roomba AVANTI") }
+        btnRoombaLeft.setOnClickListener { transmitRaw(roombaCodeToPattern(129), "Roomba SINISTRA") }
+        btnRoombaRight.setOnClickListener { transmitRaw(roombaCodeToPattern(131), "Roomba DESTRA") }
 
         btnEditRemote.setOnClickListener {
             isEditRemoteMode = !isEditRemoteMode
@@ -395,6 +424,32 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) {
             Log.e("MusicIR", "Error stopping visualizer", e)
         }
+    }
+
+    private fun roombaCodeToPattern(code: Int): String {
+        val pattern = ArrayList<Int>()
+        // Header
+        pattern.add(3000)
+        pattern.add(1000)
+        
+        // 8 bits MSB first
+        for (i in 7 downTo 0) {
+            val bit = (code shr i) and 1
+            if (bit == 1) {
+                pattern.add(3000)
+                pattern.add(1000)
+            } else {
+                pattern.add(1000)
+                pattern.add(3000)
+            }
+        }
+        
+        val sb = StringBuilder()
+        for (i in 0 until pattern.size) {
+            sb.append(pattern[i])
+            if (i < pattern.size - 1) sb.append(",")
+        }
+        return sb.toString()
     }
 
     private fun hexToNec(hex: Long): String {

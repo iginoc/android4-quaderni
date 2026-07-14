@@ -46,6 +46,14 @@
             android:layout_width="250dp"
             android:layout_height="80dp"
             android:text="ROOMBA"
+            android:textSize="20sp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnDaikinMode"
+            android:layout_width="250dp"
+            android:layout_height="80dp"
+            android:text="DAIKIN"
             android:textSize="20sp" />
     </LinearLayout>
 
@@ -312,6 +320,7 @@
         android:background="#000000"
         android:padding="16dp">
 
+        <!-- ... existing Roomba content ... -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -357,6 +366,81 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="64dp"
+            android:text="INDIETRO"
+            android:backgroundTint="#FF0000"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Pagina Daikin -->
+    <LinearLayout
+        android:id="@+id/daikinLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#121212"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DAIKIN EMURA"
+            android:textColor="#00AAFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvDaikinStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OFF - 22°C - AUTO"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnDaikinPower"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:text="POWER"
+            android:textSize="20sp"
+            android:backgroundTint="#FF4444"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="32dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+            <Button android:id="@+id/btnDaikinTempDown" android:layout_width="80dp" android:layout_height="80dp" android:text="-" android:textSize="30sp" />
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="TEMP"
+                android:gravity="center"
+                android:textColor="#FFFFFF" />
+            <Button android:id="@+id/btnDaikinTempUp" android:layout_width="80dp" android:layout_height="80dp" android:text="+" android:textSize="30sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <Button android:id="@+id/btnDaikinModeCool" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="COOL" android:textSize="12sp" />
+            <Button android:id="@+id/btnDaikinModeHeat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="HEAT" android:textSize="12sp" />
+            <Button android:id="@+id/btnDaikinModeAuto" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="AUTO" android:textSize="12sp" />
+            <Button android:id="@+id/btnDaikinModeDry" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="DRY" android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnExitDaikin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
             android:text="INDIETRO"
             android:backgroundTint="#FF0000"
             android:textColor="#FFFFFF" />

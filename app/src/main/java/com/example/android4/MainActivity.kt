@@ -58,6 +58,11 @@ class MainActivity : AppCompatActivity() {
     private var irManager: ConsumerIrManager? = null
     private lateinit var prefs: SharedPreferences
     
+    // Stato Daikin
+    private var daikinPower = false
+    private var daikinTemp = 22
+    private var daikinMode = 0 // 0:AUTO, 1:COOL, 2:DRY, 3:HEAT, 4:FAN
+    
     private var visualizer: Visualizer? = null
     private var audioRecord: AudioRecord? = null
     private var recordingThread: Thread? = null
@@ -104,11 +109,13 @@ class MainActivity : AppCompatActivity() {
         val remoteLayout = findViewById<View>(R.id.remoteLayout)
         val toggleLayout = findViewById<View>(R.id.toggleLayout)
         val roombaLayout = findViewById<View>(R.id.roombaLayout)
+        val daikinLayout = findViewById<View>(R.id.daikinLayout)
 
         val btnDrawingMode = findViewById<Button>(R.id.btnDrawingMode)
         val btnRemoteMode = findViewById<Button>(R.id.btnRemoteMode)
         val btnToggleMode = findViewById<Button>(R.id.btnToggleMode)
         val btnRoombaMode = findViewById<Button>(R.id.btnRoombaMode)
+        val btnDaikinMode = findViewById<Button>(R.id.btnDaikinMode)
 
         val drawingView = findViewById<DrawingView>(R.id.drawingView)
         val btnClear = findViewById<Button>(R.id.btnClear)
@@ -120,6 +127,7 @@ class MainActivity : AppCompatActivity() {
         val btnEditRemote = findViewById<Button>(R.id.btnEditRemote)
         val btnExitToggle = findViewById<Button>(R.id.btnExitToggle)
         val btnExitRoomba = findViewById<Button>(R.id.btnExitRoomba)
+        val btnExitDaikin = findViewById<Button>(R.id.btnExitDaikin)
         
         val btnRoombaPower = findViewById<Button>(R.id.btnRoombaPower)
         val btnRoombaClean = findViewById<Button>(R.id.btnRoombaClean)
@@ -131,6 +139,37 @@ class MainActivity : AppCompatActivity() {
         val mainToggleButton = findViewById<ToggleButton>(R.id.mainToggleButton)
         val sensitivitySeekBar = findViewById<android.widget.SeekBar>(R.id.sensitivitySeekBar)
         val musicColorGrid = findViewById<GridView>(R.id.musicColorGrid)
+
+        // Daikin UI
+        val tvDaikinStatus = findViewById<android.widget.TextView>(R.id.tvDaikinStatus)
+        val btnDaikinPower = findViewById<Button>(R.id.btnDaikinPower)
+        val btnDaikinTempUp = findViewById<Button>(R.id.btnDaikinTempUp)
+        val btnDaikinTempDown = findViewById<Button>(R.id.btnDaikinTempDown)
+        val btnDaikinModeCool = findViewById<Button>(R.id.btnDaikinModeCool)
+        val btnDaikinModeHeat = findViewById<Button>(R.id.btnDaikinModeHeat)
+        val btnDaikinModeAuto = findViewById<Button>(R.id.btnDaikinModeAuto)
+        val btnDaikinModeDry = findViewById<Button>(R.id.btnDaikinModeDry)
+
+        fun updateDaikinUI() {
+            val modeStr = when(daikinMode) {
+                0 -> "AUTO"; 1 -> "COOL"; 2 -> "DRY"; 3 -> "HEAT"; else -> "FAN"
+            }
+            tvDaikinStatus.text = "${if(daikinPower) "ON" else "OFF"} - ${daikinTemp}°C - $modeStr"
+            androidx.core.view.ViewCompat.setBackgroundTintList(btnDaikinPower, ColorStateList.valueOf(if(daikinPower) Color.GREEN else Color.RED))
+        }
+
+        fun sendDaikin() {
+            transmitRaw(generateDaikinPattern(), "DAIKIN")
+            updateDaikinUI()
+        }
+
+        btnDaikinPower.setOnClickListener { daikinPower = !daikinPower; sendDaikin() }
+        btnDaikinTempUp.setOnClickListener { if(daikinTemp < 32) daikinTemp++; sendDaikin() }
+        btnDaikinTempDown.setOnClickListener { if(daikinTemp > 10) daikinTemp--; sendDaikin() }
+        btnDaikinModeCool.setOnClickListener { daikinMode = 1; daikinPower = true; sendDaikin() }
+        btnDaikinModeHeat.setOnClickListener { daikinMode = 3; daikinPower = true; sendDaikin() }
+        btnDaikinModeAuto.setOnClickListener { daikinMode = 0; daikinPower = true; sendDaikin() }
+        btnDaikinModeDry.setOnClickListener { daikinMode = 2; daikinPower = true; sendDaikin() }
 
         // Setup della griglia colori per la modalità musica
         val musicColors = ArrayList<String>()
@@ -219,6 +258,13 @@ class MainActivity : AppCompatActivity() {
             if (resId != 0) {
                 val btn = findViewById<Button>(resId)
                 if (btn != null) {
+                    // Configurazione predefinita per il primo pulsante (Xiaomi TV)
+                    if (i == 1 && !prefs.contains("btn_name_" + btn.id)) {
+                        val p = "1000, 600, 600, 1200, 600, 600, 600, 600, 600, 900, 600, 1200, 600, 1500, 600, 1200, 600, 1200, 600, 1200, 600, 1200, 600, 1200, 600"
+                        prefs.edit().putString("btn_name_" + btn.id, "XIAOMI TV").apply()
+                        prefs.edit().putString("btn_ir_" + btn.id, "38000|$p, 30000, $p, 30000, $p").apply()
+                    }
+
                     if (i > 10) {
                         val rgbIndex = i - 11
                         if (!prefs.contains("btn_name_" + btn.id)) {
@@ -263,6 +309,12 @@ class MainActivity : AppCompatActivity() {
             roombaLayout.visibility = View.VISIBLE
         }
 
+        btnDaikinMode.setOnClickListener {
+            selectionLayout.visibility = View.GONE
+            daikinLayout.visibility = View.VISIBLE
+            updateDaikinUI()
+        }
+
         btnExitDrawing.setOnClickListener {
             drawingContainer.visibility = View.GONE
             selectionLayout.visibility = View.VISIBLE
@@ -286,6 +338,11 @@ class MainActivity : AppCompatActivity() {
 
         btnExitRoomba.setOnClickListener {
             roombaLayout.visibility = View.GONE
+            selectionLayout.visibility = View.VISIBLE
+        }
+
+        btnExitDaikin.setOnClickListener {
+            daikinLayout.visibility = View.GONE
             selectionLayout.visibility = View.VISIBLE
         }
 
@@ -428,19 +485,32 @@ class MainActivity : AppCompatActivity() {
 
     private fun roombaCodeToPattern(code: Int): String {
         val pattern = ArrayList<Int>()
-        // Header
-        pattern.add(3000)
-        pattern.add(1000)
         
-        // 8 bits MSB first
-        for (i in 7 downTo 0) {
-            val bit = (code shr i) and 1
-            if (bit == 1) {
-                pattern.add(3000)
-                pattern.add(1000)
-            } else {
-                pattern.add(1000)
-                pattern.add(3000)
+        fun addSingleCommand() {
+            // Header: 3ms ON, 1ms OFF
+            pattern.add(3000)
+            pattern.add(1000)
+            
+            // 8 bits MSB first
+            for (i in 7 downTo 0) {
+                val bit = (code shr i) and 1
+                if (bit == 1) {
+                    // Logic 1: 3ms ON, 1ms OFF
+                    pattern.add(3000)
+                    pattern.add(1000)
+                } else {
+                    // Logic 0: 1ms ON, 3ms OFF
+                    pattern.add(1000)
+                    pattern.add(3000)
+                }
+            }
+        }
+
+        // Roomba richiede che il comando venga ripetuto almeno 3 volte per essere accettato
+        for (repeat in 0..2) {
+            addSingleCommand()
+            if (repeat < 2) {
+                pattern.add(50000) // 50ms di pausa tra le ripetizioni
             }
         }
         
@@ -454,18 +524,30 @@ class MainActivity : AppCompatActivity() {
 
     private fun hexToNec(hex: Long): String {
         val pattern = ArrayList<Int>()
+        // Header standard NEC: 9ms ON, 4.5ms OFF
         pattern.add(9000)
         pattern.add(4500)
-        for (i in 0..31) {
-            val bit = (hex ushr (31 - i)) and 1L
-            pattern.add(560)
-            if (bit == 1L) pattern.add(1690) else pattern.add(560)
+        
+        // Il protocollo NEC invia 4 byte (Address, ~Address, Command, ~Command)
+        // Ogni byte viene trasmesso a partire dal bit meno significativo (LSB first)
+        for (i in 0..3) {
+            val byteValue = ((hex ushr (24 - i * 8)) and 0xFF).toInt()
+            for (j in 0..7) {
+                val bit = (byteValue ushr j) and 1
+                pattern.add(560) // Pulse
+                if (bit == 1) {
+                    pattern.add(1690) // Space per bit 1
+                } else {
+                    pattern.add(560)  // Space per bit 0
+                }
+            }
         }
+        // Bit di stop
         pattern.add(560)
         
         val sb = StringBuilder()
         for (i in 0 until pattern.size) {
-            sb.append(pattern.get(i))
+            sb.append(pattern[i])
             if (i < pattern.size - 1) sb.append(",")
         }
         return sb.toString()
@@ -473,7 +555,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun transmitRaw(patternStr: String?, label: String? = null) {
         if (patternStr == null || patternStr.trim().isEmpty()) {
-            if (label != null) Toast.makeText(this, "Vuoto", Toast.LENGTH_SHORT).show()
+            if (label != null) Toast.makeText(this, "Tasto non configurato", Toast.LENGTH_SHORT).show()
             return
         }
         val manager = irManager
@@ -483,13 +565,23 @@ class MainActivity : AppCompatActivity() {
             return
         }
         try {
-            val parts = patternStr.split(",")
+            var frequency = 38000
+            var finalPatternStr = patternStr
+            if (patternStr.contains("|")) {
+                val parts = patternStr.split("|")
+                if (parts.size == 2) {
+                    frequency = parts[0].trim().toInt()
+                    finalPatternStr = parts[1]
+                }
+            }
+            
+            val parts = finalPatternStr.split(",")
             val pattern = IntArray(parts.size)
             for (i in parts.indices) {
                 pattern[i] = parts[i].trim().toInt()
             }
-            manager.transmit(38000, pattern)
-            Log.d("MusicIR", "IR TRASMESSO: ${label ?: "Musica Sync"}")
+            manager.transmit(frequency, pattern)
+            Log.d("MusicIR", "IR TRASMESSO ($frequency Hz): ${label ?: "Musica Sync"}")
             if (label != null) {
                 runOnUiThread {
                     Toast.makeText(this, "Inviato: $label", Toast.LENGTH_SHORT).show()
@@ -507,6 +599,96 @@ class MainActivity : AppCompatActivity() {
 
     private fun transmitIrSignal(button: Button) {
         transmitRaw(prefs.getString("btn_ir_" + button.id, null), button.text.toString())
+    }
+
+    private fun generateDaikinPattern(): String {
+        // Protocollo Daikin Emura ARC488A1 (2 frame: 8 byte + 19 byte)
+        
+        // FRAME 1: 8 bytes (Preambolo/Comfort)
+        val frame1 = ByteArray(8)
+        frame1[0] = 0x11.toByte()
+        frame1[1] = 0xDA.toByte()
+        frame1[2] = 0x27.toByte()
+        frame1[3] = 0x00.toByte()
+        frame1[4] = 0x42.toByte()
+        frame1[5] = 0x02.toByte()
+        frame1[6] = 0x04.toByte()
+        // Checksum Frame 1
+        var sum1 = 0
+        for (i in 0..6) sum1 += frame1[i].toInt() and 0xFF
+        frame1[7] = (sum1 and 0xFF).toByte()
+
+        // FRAME 2: 19 bytes (Settaggi principali)
+        val frame2 = ByteArray(19)
+        frame2[0] = 0x11.toByte()
+        frame2[1] = 0xDA.toByte()
+        frame2[2] = 0x27.toByte()
+        frame2[3] = 0x00.toByte()
+        frame2[4] = 0x00.toByte()
+        
+        // Power e Mode (Byte 5)
+        // Bit 0: Power (1=ON, 0=OFF)
+        // Bit 4-6: Mode (0=AUTO, 3=COOL, 2=DRY, 4=HEAT, 6=FAN)
+        val modeVal = when(daikinMode) {
+            1 -> 3 // COOL
+            2 -> 2 // DRY
+            3 -> 4 // HEAT
+            else -> 0 // AUTO
+        }
+        frame2[5] = ((if(daikinPower) 1 else 0) or (modeVal shl 4)).toByte()
+        
+        // Temperatura (Byte 6) - Gradi * 2
+        frame2[6] = (daikinTemp * 2).toByte()
+        
+        // Byte fissi / Fan / Swing
+        frame2[7] = 0x00.toByte()
+        frame2[8] = 0x40.toByte() // Fan Auto
+        frame2[9] = 0x00.toByte()
+        frame2[10] = 0x00.toByte()
+        frame2[11] = 0x00.toByte()
+        frame2[12] = 0x06.toByte()
+        frame2[13] = 0x60.toByte()
+        frame2[14] = 0x00.toByte()
+        frame2[15] = 0x00.toByte()
+        frame2[16] = 0xC1.toByte()
+        frame2[17] = 0x80.toByte()
+        
+        // Checksum Frame 2
+        var sum2 = 0
+        for (i in 0..17) sum2 += frame2[i].toInt() and 0xFF
+        frame2[18] = (sum2 and 0xFF).toByte()
+
+        val pattern = ArrayList<Int>()
+        
+        fun addFrameToPattern(frame: ByteArray) {
+            // Header: 3500 ON, 1750 OFF
+            pattern.add(3500)
+            pattern.add(1750)
+            
+            for (b in frame) {
+                for (i in 0..7) {
+                    val bit = (b.toInt() ushr i) and 1
+                    pattern.add(450) // Mark
+                    if (bit == 1) {
+                        pattern.add(1300) // Space for 1
+                    } else {
+                        pattern.add(420)  // Space for 0
+                    }
+                }
+            }
+            pattern.add(450) // Stop pulse
+        }
+
+        addFrameToPattern(frame1)
+        pattern.add(35000) // Inter-frame space (35ms)
+        addFrameToPattern(frame2)
+        
+        val sb = StringBuilder()
+        for (i in pattern.indices) {
+            sb.append(pattern[i])
+            if (i < pattern.size - 1) sb.append(",")
+        }
+        return sb.toString()
     }
 
     private fun processMusicAndTransmit(fft: ByteArray) {
@@ -613,8 +795,70 @@ class MainActivity : AppCompatActivity() {
         btnRGB.text = "RGB LED 24"
         btnRGB.setOnClickListener { showRGBMenu(nameInput, irInput) }
         
+        val btnXiaomi = Button(this)
+        btnXiaomi.text = "XIAOMI TV"
+        btnXiaomi.setOnClickListener {
+            nameInput.setText("XIAOMI TV")
+            irInput.setText(hexToNec(0x04FB02FDL))
+        }
+
+        val btnXiaomi4S = Button(this)
+        btnXiaomi4S.text = "XIAOMI 4S 65"
+        btnXiaomi4S.setOnClickListener {
+            nameInput.setText("XIAOMI TV")
+            // Pattern specifico Global 4S 65" con ripetizione lunga
+            val p = "900, 900, 900, 1800, 900, 900, 900, 900, 900, 900, 900, 1800, 900, 1800, 900, 900, 900, 1800, 900, 900, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900, 900, 900, 900, 900, 1800, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900, 1800, 900"
+            irInput.setText("38000|$p, 20000, $p, 20000, $p, 20000, $p")
+        }
+
+        val btnSony = Button(this)
+        btnSony.text = "SONY TV"
+        btnSony.setOnClickListener {
+            nameInput.setText("XIAOMI (SONY)")
+            val p = "2400, 600, 1200, 600, 600, 600, 1200, 600, 600, 600, 1200, 600, 600, 600, 600, 600, 1200, 600, 600, 600, 600, 600, 600, 600"
+            irInput.setText("40000|$p, 45000, $p, 45000, $p")
+        }
+
+        val btnLG = Button(this)
+        btnLG.text = "LG TV"
+        btnLG.setOnClickListener {
+            nameInput.setText("XIAOMI (LG)")
+            irInput.setText(hexToNec(0x20DF10EFL))
+        }
+        
+        val btnXiaomiV3 = Button(this)
+        btnXiaomiV3.text = "XIAOMI V3"
+        btnXiaomiV3.setOnClickListener {
+            nameInput.setText("XIAOMI TV")
+            val p = "997, 582, 582, 1163, 582, 582, 582, 858, 582, 1163, 582, 1440, 582, 1163, 582, 1163, 582, 1163, 582, 1163, 582, 1163, 582"
+            irInput.setText("38000|$p, 30000, $p, 30000, $p")
+        }
+
+        val btnSamsung = Button(this)
+        btnSamsung.text = "SAMSUNG TV"
+        btnSamsung.setOnClickListener {
+            nameInput.setText("XIAOMI (SAM)")
+            // Molti Xiaomi 4S rispondono al codice Samsung Power
+            val p = "4500, 4500, 560, 1690, 560, 1690, 560, 1690, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 1690, 560, 1690, 560, 1690, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 1690, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 560, 1690, 560, 1690, 560, 1690, 560, 1690, 560, 1690, 560, 1690, 560"
+            irInput.setText("38000|$p")
+        }
+        
+        val btnXiaomiBox = Button(this)
+        btnXiaomiBox.text = "XIAOMI BOX"
+        btnXiaomiBox.setOnClickListener {
+            nameInput.setText("XIAOMI TV")
+            irInput.setText(hexToNec(0x00FF02FDL))
+        }
+
         btnRow.addView(btnV1)
         btnRow.addView(btnRGB)
+        btnRow.addView(btnXiaomi)
+        btnRow.addView(btnXiaomi4S)
+        btnRow.addView(btnSony)
+        btnRow.addView(btnLG)
+        btnRow.addView(btnXiaomiV3)
+        btnRow.addView(btnSamsung)
+        btnRow.addView(btnXiaomiBox)
         layout.addView(btnRow)
 
         AlertDialog.Builder(this).setTitle("Configura").setView(layout)

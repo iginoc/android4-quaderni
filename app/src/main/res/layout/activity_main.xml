@@ -8,86 +8,207 @@
     android:background="#1B1B26"
     tools:context=".MainActivity">
 
-    <!-- Pagina Quaderni (Agenda Filofax) principale -->
+    <!-- Startup Palette Layout (Pagina di Avvio con Quaderni Verticali Portrait) -->
+    <LinearLayout
+        android:id="@+id/startupLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#1B1B26"
+        android:padding="12dp"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="I Miei Quaderni"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginTop="36dp"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scegli un quaderno"
+            android:textSize="14sp"
+            android:textColor="#AAAAAA"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/paletteContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingBottom="24dp" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Pagina Quaderni principale -->
     <LinearLayout
         android:id="@+id/quaderniLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:visibility="visible"
         android:background="#1B1B26"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="8dp"
-        android:paddingTop="16dp">
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="6dp"
+        android:paddingTop="10dp"
+        android:visibility="gone">
 
-        <!-- Prima Barra in alto: Pulsante Modalità Disegno/Testo (abbassata) -->
+        <!-- Barra in alto abbassata -->
         <LinearLayout
+            android:id="@+id/topControlBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="8dp">
+            android:gravity="center_vertical"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="6dp">
 
+            <!-- Pulsante Home -->
             <Button
-                android:id="@+id/btnToggleDrawingMode"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:text="DISEGNO"
-                android:textSize="15sp"
+                android:id="@+id/btnHome"
+                android:layout_width="34dp"
+                android:layout_height="38dp"
+                android:layout_marginEnd="2dp"
+                android:text="🏠"
+                android:textSize="12sp"
                 android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#37474F"
+                android:textColor="#FFFFFF" />
+
+            <!-- Testo -->
+            <Button
+                android:id="@+id/btnModeText"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:text="TESTO"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:padding="0dp"
                 android:backgroundTint="#2196F3"
+                android:textColor="#FFFFFF" />
+
+            <!-- Disegno -->
+            <Button
+                android:id="@+id/btnModeDrawing"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:text="DISEGNO"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF" />
+
+            <!-- Vista -->
+            <Button
+                android:id="@+id/btnModeView"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:text="VISTA"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#424242"
+                android:textColor="#FFFFFF" />
+
+            <!-- Colore -->
+            <Button
+                android:id="@+id/btnColor"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:text="COLORE"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#4CAF50"
+                android:textColor="#FFFFFF" />
+
+            <!-- Tratto -->
+            <Button
+                android:id="@+id/btnBrush"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:text="TRATTO"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#00838F"
+                android:textColor="#FFFFFF" />
+
+            <!-- Sfondo -->
+            <Button
+                android:id="@+id/btnWatermark"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="2dp"
+                android:text="SFONDO"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#7E57C2"
+                android:textColor="#FFFFFF" />
+
+            <!-- Gomma -->
+            <Button
+                android:id="@+id/btnEraser"
+                android:layout_width="36dp"
+                android:layout_height="38dp"
+                android:layout_marginEnd="2dp"
+                android:text="GOMMA"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#FF9800"
+                android:textColor="#FFFFFF" />
+
+            <!-- Uscita X -->
+            <Button
+                android:id="@+id/btnExit"
+                android:layout_width="34dp"
+                android:layout_height="38dp"
+                android:text="✕"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:padding="0dp"
+                android:backgroundTint="#E53935"
                 android:textColor="#FFFFFF" />
         </LinearLayout>
 
-        <!-- Barra Strumenti Disegno (visibile solo in modalità disegno) -->
-        <LinearLayout
-            android:id="@+id/drawingControlsBar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
-            android:layout_marginBottom="6dp"
-            android:visibility="gone"
-            android:background="#252538">
-
-            <Button
-                android:id="@+id/btnDrawingColor"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="4dp"
-                android:text="COLORE"
-                android:textSize="12sp" />
-
-            <Button
-                android:id="@+id/btnDrawingClear"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="4dp"
-                android:text="CANCELLA"
-                android:textSize="12sp" />
-
-            <Button
-                android:id="@+id/btnDrawingSave"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="SALVA DIS."
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <!-- Barra dei Tab Filofax (linguette colorate) -->
+        <!-- Barra dei Tab Filofax -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none"
             android:fillViewport="true"
             android:background="@null"
-            android:paddingTop="4dp"
+            android:paddingTop="2dp"
             android:paddingBottom="0dp">
 
             <LinearLayout
@@ -100,36 +221,44 @@
                 android:paddingEnd="4dp" />
         </HorizontalScrollView>
 
-        <!-- Pagina dell'Agenda Filofax con supporto per Testo e Disegno -->
+        <!-- Pagina dell'Agenda con sfondo #CFD39B -->
         <FrameLayout
             android:id="@+id/notebookPageFrame"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="#FDFBF7"
+            android:background="#CFD39B"
             android:padding="8dp">
 
-            <!-- Campo Testo Nota -->
-            <EditText
-                android:id="@+id/etQuaderniContent"
+            <!-- Strato Filigrana Sfondo -->
+            <com.example.android4quaderni.WatermarkView
+                android:id="@+id/quaderniWatermarkView"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@null"
-                android:gravity="top|start"
-                android:hint="Scrivi le tue note qui..."
-                android:textColor="#111111"
-                android:textColorHint="#777777"
-                android:textSize="16sp"
-                android:lineSpacingExtra="6dp"
-                android:importantForAutofill="no"
-                android:inputType="textMultiLine|textCapSentences" />
+                android:layout_height="match_parent" />
 
-            <!-- Vista Disegno (Overlay dentro il foglio) -->
+            <!-- Titolo della pagina in alto (44sp) -->
+            <EditText
+                android:id="@+id/etPageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:hint="Titolo della pagina..."
+                android:textColor="#111111"
+                android:textColorHint="#888888"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:maxLines="1"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:padding="4dp" />
+
+            <!-- Vista Disegno -->
             <com.example.android4quaderni.DrawingView
                 android:id="@+id/quaderniDrawingView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:visibility="gone" />
+                android:visibility="visible" />
 
         </FrameLayout>
 

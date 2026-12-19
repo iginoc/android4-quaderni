@@ -1,20 +1,25 @@
-# android4-quaderni - Gestione Quaderni
+# android4-quaderni
 
-Un'applicazione Android unificata per la gestione e l'organizzazione dei quaderni digitali, pensata per dispositivi tablet e ottimizzata per l'uso con S-Pen.
+Un'applicazione Android elegante e intuitiva per la gestione di quaderni digitali, appunti e disegni a mano libera, ottimizzata per tablet e S-Pen.
 
 ## Descrizione
-**android4-quaderni** è un'applicazione centralizzata che raccoglie e gestisce tutti i tuoi quaderni digitali. L'interfaccia unificata permette di creare, sfogliare, modificare e organizzare appunti e disegni in modo semplice e intuitivo.
+**android4-quaderni** offre un'interfaccia ispirata alle classiche agende a tab (stile Filofax) per organizzare e suddividere i tuoi pensieri, impegni, idee e progetti in sezioni dedicate e colorate.
 
 ## Funzionalità Principali
 
-*   **Gestione Unificata dei Quaderni**: Un'unica interfaccia centralizzata per accedere, ordinare e gestire tutti i quaderni digitali.
-*   **Tela a Mano Libera e Disegno**: Supporto per la scrittura e il disegno a mano libera con rilevamento della pressione (ottimizzato per S-Pen).
-*   **Personalizzazione e Colori**: Strumenti completi per la selezione di colori e tratti, adatti a prendere appunti e annotazioni dettagliate.
-*   **Salvataggio e Organizzazione**: Gestione dei file locali dei quaderni con possibilità di esportazione e caricamento rapido.
+### 1. Agenda Filofax Digitale
+*   **Sezioni Personalizzabili**: Tab colorate in alto (NOTE, IMPEGNI, IDEE, CONTATTI, PROGETTI, SPESE, DIARIO) per passare rapidamente da un quaderno all'altro.
+*   **Rinomina Tab**: Possibilità di rinominare ogni sezione con un doppio tap sul tab corrispondente.
+*   **Salvataggio Automatico**: Ciascun quaderno memorizza automaticamente il proprio testo e contenuti in tempo reale.
+
+### 2. Disegno a Mano Libera & S-Pen
+*   **Modalità Disegno**: Interruttore rapido tra la modalità Testo e la modalità Disegno.
+*   **Palette Colori**: Selettore di colori avanzato per il tratto.
+*   **Salvataggio in Galleria**: Esportazione e salvataggio immediato dei disegni realizzati direttamente nella galleria del dispositivo (`DCIM/disegni`).
 
 ## Requisiti Tecnici
-*   **Sistema Operativo**: Android compatibile (ottimizzato per tablet con supporto S-Pen).
-*   **Permessi**: Accesso allo spazio di archiviazione per il salvataggio e il recupero dei quaderni.
+*   **Dispositivo**: Tablet o smartphone Android.
+*   **Permessi**: Accesso alla memoria per il salvataggio dei disegni.
 
-## Sviluppo e Pubblicazione
-Repository ufficiale: [https://github.com/iginoc/android4-quaderni](https://github.com/iginoc/android4-quaderni)
+## Repository GitHub
+Il codice sorgente è disponibile sul repository pubblico: [https://github.com/iginoc/android4-quaderni](https://github.com/iginoc/android4-quaderni)

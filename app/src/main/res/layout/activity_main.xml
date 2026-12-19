@@ -125,7 +125,7 @@
                 android:inputType="textMultiLine|textCapSentences" />
 
             <!-- Vista Disegno (Overlay dentro il foglio) -->
-            <com.example.android4.DrawingView
+            <com.example.android4quaderni.DrawingView
                 android:id="@+id/quaderniDrawingView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

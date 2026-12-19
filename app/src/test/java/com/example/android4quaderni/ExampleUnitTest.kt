@@ -1,4 +1,4 @@
-package com.example.android4
+package com.example.android4quaderni
 
 import org.junit.Test
 

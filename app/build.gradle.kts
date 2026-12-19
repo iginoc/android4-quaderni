@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.android4"
+    namespace = "com.example.android4quaderni"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.android4"
+        applicationId = "com.example.android4quaderni"
         minSdk = 19
         targetSdk = 34
         versionCode = 1

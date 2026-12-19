@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "android4"
+rootProject.name = "android4-quaderni"
 include(":app")
  
